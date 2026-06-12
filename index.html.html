@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEW MOHAMMADI MOTORS | Professional Auto Repair</title>
+    <style>
+        /* আধুনিক গ্লোবাল রিসেট ও ভ্যারিয়েবল */
+        :root {
+            --primary-color: #ff3838; /* আকর্ষণীয় স্পোর্টস রেড */
+            --secondary-color: #11141a; /* প্রিমিয়াম ডার্ক ব্যাকগ্রাউন্ড */
+            --card-bg: #1e232b; /* কার্ডের জন্য হালকা ডার্ক */
+            --text-light: #ffffff;
+            --text-gray: #a0a7b5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--secondary-color);
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 88%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* স্টাইলিশ নেভিগেশন বার */
+        header {
+            background-color: rgba(17, 20, 26, 0.95);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            color: var(--text-light);
+        }
+
+        .logo span {
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text-gray);
+            transition: color 0.3s, transform 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* মডার্ন হিরো সেকশন */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(17, 20, 26, 0.85), rgba(17, 20, 26, 0.9)), 
+                        url('https://images.unsplash.com/photo-1616788494707-ec28f08d05a1?q=80&w=1920') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .hero-content h1 {
+            font-size: 54px;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h1 span {
+            color: var(--primary-color);
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            color: var(--text-gray);
+            margin-bottom: 35px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 14px 35px;
+            border-radius: 4px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 56, 56, 0.3);
+        }
+
+        .btn:hover {
+            background-color: #e02424;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(255, 56, 56, 0.5);
+        }
+
+        /* সার্ভিস সেকশন */
+        .services {
+            padding: 100px 0;
+            background-color: #151921;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            font-weight: 700;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--primary-color);
+            margin: 15px auto 0 auto;
+            border-radius: 2px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background-color: var(--card-bg);
+            padding: 40px 30px;
+            border-radius: 6px;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-bottom: 3px solid var(--primary-color);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .service-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: var(--text-light);
+        }
+
+        .service-card p {
+            color: var(--text-gray);
+            font-size: 15px;
+        }
+
+        /* প্রাইসিং ও সার্ভিস চার্ট টেবিল */
+        .price-chart {
+            padding: 100px 0;
+            background-color: var(--secondary-color);
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin-top: 40px;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: var(--card-bg);
+            text-align: left;
+        }
+
+        th, td {
+            padding: 18px 25px;
+        }
+
+        th {
+            background-color: #252b35;
+            color: var(--primary-color);
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        tr {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            transition: background 0.3s;
+        }
+
+        tr:hover {
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+
+        td {
+            color: var(--text-gray);
+            font-size: 15px;
+        }
+
+        .status-badge {
+            background-color: rgba(46, 204, 113, 0.15);
+            color: #2ecc71;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        /* কন্টাক্ট সেকশন */
+        .contact {
+            padding: 100px 0;
+            background-color: #151921;
+        }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 50px;
+            margin-top: 40px;
+        }
+
+        .contact-info h3 {
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .contact-info p {
+            color: var(--text-gray);
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            color: var(--text-light);
+            font-size: 15px;
+            transition: border 0.3s;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        /* 📸 আপনার দেওয়া ছবির মতো নতুন কন্টাক্ট ইনফো স্টাইল */
+        .photo-style-contact {
+            margin-top: 60px;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .photo-style-contact .info-item {
+            font-size: 17px;
+            color: #e0e6ed;
+            margin-bottom: 18px;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+
+        .photo-style-contact .info-item strong {
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        /* ফুটার */
+        footer {
+            background-color: var(--secondary-color);
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 14px;
+            color: var(--text-gray);
+        }
+
+        /* রেসপনসিভ মিডিয়া কোয়েরি */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .hero-content h1 {
+                font-size: 38px;
+            }
+            .hero-content p {
+                font-size: 16px;
+            }
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">NEW MOHAMMADI <span>MOTORS</span></div>
+                <ul class="nav-links">
+                    <li><a href="#home">হোম</a></li>
+                    <li><a href="#services">সার্ভিসসমূহ</a></li>
+                    <li><a href="#pricing">সার্ভিস চার্ট</a></li>
+                    <li><a href="#contact">যোগাযোগ</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h1>আপনার গাড়ির সেরা <span>কেয়ার এবং সার্ভিসিং</span> সমাধান</h1>
+                <p>নিউ মোহাম্মদী মোটরস-এ আমরা অভিজ্ঞ মেকানিক দ্বারা নিখুঁতভাবে ইঞ্জিন, গিয়ারবক্স এবং আধুনিক ডায়াগনস্টিক সার্ভিস প্রদান করি।</p>
+                <a href="#contact" class="btn">অ্যাপয়েন্টমেন্ট নিন</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">আমাদের সেবাসমূহ</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>ইঞ্জিন ওভারহলিং ও টিউনিং</h3>
+                    <p>আধুনিক ক্যাটালগ এবং নিখুঁত মেজারমেন্ট অনুযায়ী ইঞ্জিনের যেকোনো জটিল সমস্যার স্থায়ী সমাধান।</p>
+                </div>
+                <div class="service-card">
+                    <h3>গিয়ারবক্স মেরামত</h3>
+                    <p>অটোমেটিক ও ম্যানুয়াল গিয়ারবক্সের নিখুঁত ওভারহলিং এবং পার্টস処理 রিপ্লেসমেন্ট সার্ভিস।</p>
+                </div>
+                <div class="service-card">
+                    <h3>কম্পিউটার ডায়াগনস্টিক</h3>
+                    <p>লেটেস্ট স্ক্যানার এবং ইসিইউ (ECU) ডায়াগনস্টিক টুলের মাধ্যমে গাড়ির সেন্সর ও ইলেকট্রনিক্স ত্রুটি সনাক্তকরণ।</p>
+                </div>
+                <div class="service-card">
+                    <h3>সাসপেনশন ও ব্রেকিং সিস্টেম</h3>
+                    <p>গাড়ির রাইড স্মুথ করতে শক অ্যাবজরবার, সাসপেনশন বুশ এবং ব্রেক প্যাড পরিবর্তন ও টিউনিং।</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="price-chart" id="pricing">
+        <div class="container">
+            <h2 class="section-title">সার্ভিস শিডিউল ও চার্ট</h2>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>সার্ভিসের নাম</th>
+                            <th>আনুমানিক সময়</th>
+                            <th>স্ট্যাটাস</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>জেনারেল কার সার্ভিসিং (ওয়েল চেঞ্চসহ)</td>
+                            <td>১ - ২ ঘণ্টা</td>
+                            <td><span class="status-badge">উপলব্ধ</span></td>
+                        </tr>
+                        <tr>
+                            <td>সম্পূর্ণ এসি (AC) সার্ভিস ও গ্যাস রিফিল</td>
+                            <td>২ - ৩ ঘণ্টা</td>
+                            <td><span class="status-badge">উপলব্ধ</span></td>
+                        </tr>
+                        <tr>
+                            <td>ব্রেক প্যাড ও ডিস্ক রোটর সার্ভিস</td>
+                            <td>১ ঘণ্টা</td>
+                            <td><span class="status-badge">উপলব্ধ</span></td>
+                        </tr>
+                        <tr>
+                            <td>কম্পিউটার স্ক্যান ও ইসিইউ ডায়াগনসিস</td>
+                            <td>৩০ মিনিট</td>
+                            <td><span class="status-badge">উপলব্ধ</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <div class="container">
+            <h2 class="section-title">যোগাযোগ করুন</h2>
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <h3>নিউ মোহাম্মদী মোটরস</h3>
+                    <p>গাড়ির যেকোনো জরুরি সমস্যা বা সার্ভিসের সিরিয়াল বুকিং করতে আমাদের ফর্মটি পূরণ করুন অথবা সরাসরি ওয়ার্কশপে চলে আসুন।</p>
+                    <div class="photo-style-contact">
+                        <div class="info-item">
+                            <strong>Address:</strong> ই সি বি চত্বর মাটিকাটা ব্লু মুন টাওয়ার সংলগ্ন ক্যান্টরমেন্ট ঢাকা, ঢাকা-
+                        </div>
+                    <p><strong>ফেসবুক পেজ:</strong> <a href="https://www.facebook.com/share/1LTJwjePb5/" target="_blank"> <u> NEW MOHAMMADI MOTORS </u> </a></p>
+
+                        <div class="info-item">
+                            <strong>Email:</strong> newmohammdimotors@gmail.com
+                        </div>
+                        <div class="info-item">
+                            <strong>Phone:</strong> +8801710665471
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form action="#">
+                        <div class="form-group">
+                            <input type="text" placeholder="আপনার নাম" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" placeholder="মোবাইল নম্বর" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" placeholder="গাড়ির মডেল ও বছর" required>
+                        </div>
+                        <div class="form-group"> 
+                            <textarea rows="4" placeholder="আপনার সমস্যা বা বার্তা লিখুন..." required></textarea>
+                        </div>
+                       <form action="https://formspree.io/f/mykanvkw" method="POST"> <button type="submit" class="btn">বার্তা পাঠান</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; ২০২৬ NEW MOHAMMADI MOTORS. সর্বস্বত্ব সংরক্ষিত।</p>
+        </div>
+    </footer>
+
+</body>
+</html>
